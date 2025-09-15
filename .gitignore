@@ -68,3 +68,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 temp/
+
+# Memory agent storage files
+*_memory.json
+memory_store.json
