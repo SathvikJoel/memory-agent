@@ -1,6 +1,6 @@
 from openai import AsyncAzureOpenAI, AsyncOpenAI, AzureOpenAI
 from azure.identity import AzureCliCredential, get_bearer_token_provider
-
+import httpx
 scope = "api://trapi/.default"
 credential = get_bearer_token_provider(AzureCliCredential(),scope)
 
@@ -15,6 +15,7 @@ client = AsyncAzureOpenAI(
     azure_endpoint=endpoint,
     azure_ad_token_provider=credential,
     api_version=api_version,
+    http_client=httpx.AsyncClient(verify=False)
 )
 
 from agents import set_default_openai_api, set_default_openai_client, Runner, Agent, handoff, HandoffInputData

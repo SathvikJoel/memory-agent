@@ -16,6 +16,8 @@ import os
 @dataclass
 class ConvstoreContext:
     conversation: str
+    from_: str
+    to: str
     vector_database: VectorDatabase
 
 
@@ -81,8 +83,8 @@ def store_conversation(
         # Create metadata for the conversation
         # Note: We set speaker1 as 'from_' and speaker2 as 'to' to represent conversation direction
         metadata = DocumentMetadata(
-            from_=speaker1,
-            to=speaker2,
+            from_=wrapper.context.from_,
+            to=wrapper.context.to,
             timestamp=timestamp,
             document_type=document_type,
             subject=summary,  # This will be used for enriched embeddings
